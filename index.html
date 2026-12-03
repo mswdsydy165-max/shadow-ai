@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
+<title>Shadow AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10101c;
+  color: #f3f3fa;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: #19192a;
+  border-bottom: 1px solid #33334a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.status {
+  font-size: 12px;
+  color: #8ee6b0;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #c4b5fd;
+}
+
+select, textarea, button {
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  background: #202035;
+  color: white;
+  border: 1px solid #494968;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.chat {
+  background: #19192a;
+  border: 1px solid #33334a;
+  border-radius: 15px;
+  min-height: 350px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.message {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #292443;
+  border-right: 3px solid #a78bfa;
+}
+
+.user {
+  background: #243b55;
+  border-right: 3px solid #60a5fa;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  min-height: 55px;
+  padding: 12px;
+  color: white;
+  background: #202035;
+  border: 1px solid #494968;
+  border-radius: 10px;
+}
+
+button {
+  background: #7956d8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+footer {
+  text-align: center;
+  color: #85859d;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">◈ SHADOW AI</div>
+  <div class="status">● نسخه 0.1</div>
+</header>
+
+<main>
+
+<h2>سلام! به Shadow AI خوش آمدی.</h2>
+<p>دستیار هوشمند شخصی و چندمنظوره تو.</p>
+
+<label for="agent">متخصص موردنظر را انتخاب کن:</label>
+
+<select id="agent">
+  <option value="مرکز اصلی">Shadow Core</option>
+  <option value="گفت‌وگو">Shadow Chat</option>
+  <option value="تحقیق">Shadow Research</option>
+  <option value="تولید محتوا">Shadow Creator</option>
+  <option value="برنامه‌نویسی">Shadow Code</option>
+</select>
+
+<div class="chat" id="chat">
+  <div class="message bot">
+    سلام! من Shadow AI هستم.
+    <br>
+    آماده‌ام در انجام کارها به تو کمک کنم.
+    <br>
+    توجه: این نسخه آزمایشی هنوز به مدل هوش مصنوعی متصل نیست.
+  </div>
+</div>
+
+<div class="input-area">
+  <textarea id="message" placeholder="پیامت را بنویس..."></textarea>
+  <button onclick="sendMessage()">ارسال</button>
+</div>
+
+</main>
+
+<footer>
+  SHADOW AI — Built for the Future
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const agent = document.getElementById("agent");
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = text;
+  chat.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message bot";
+  reply.textContent =
+    "درخواستت دریافت شد. متخصص انتخاب‌شده: " +
+    agent.value +
+    ". اتصال هوش مصنوعی در نسخه بعدی اضافه خواهد شد.";
+
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
